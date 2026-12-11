@@ -6,6 +6,7 @@ authors:
   - family-names: "Badaruddin"
     given-names: "M."
 version: "1.0.0"
+doi: 10.5281/zenodo.25094034
 date-released: "2026-12-11"
 repository-code: "https://github.com/badaruddin-arete/cermin-algoritma"
 url: "https://badaruddin-arete.github.io/cermin-algoritma/"

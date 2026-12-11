@@ -1,6 +1,7 @@
 # Cermin Algoritma: siapa yang terlihat ketika umpan memilih bobotnya
 
 ![tests](https://github.com/badaruddin-arete/cermin-algoritma/actions/workflows/tests.yml/badge.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094034.svg)](https://doi.org/10.5281/zenodo.25094034)
 
 Situs interaktif: <https://badaruddin-arete.github.io/cermin-algoritma/>
 
