@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cermin Algoritma: simulasi pembobotan umpan</title>
+<meta name="description" content="Simulasi data sintetis yang menelaah bagaimana bobot pengurut umpan membagi paparan antarpembuat, dengan kerangka politik artefak Langdon Winner.">
+<meta name="author" content="M. Badaruddin">
+<link rel="icon" href="data:,">
+<style>
+$gaya</style>
+</head>
+<body>
+<a class="lompat" href="#simulator">Langsung ke simulator</a>
+<div class="halaman">
+
+<header class="baris">
+  <div class="kepala">
+    <h1>Cermin Algoritma</h1>
+    <p class="subjudul">Simulasi pembobotan umpan untuk menelaah politik artefak</p>
+    <p>Langdon Winner, dalam esai “Do Artifacts Have Politics?” (<i>Daedalus</i> 109, no. 1, 1980), berpendapat bahwa rancangan artefak teknis dapat memuat pengaturan kuasa. Percobaan ini menguji gagasan tersebut pada rumus pengurut umpan: bila mutu kiriman setara antarkelompok pembuat, apakah pilihan bobot dengan sendirinya menggeser paparan?</p>
+    <p>Pada konfigurasi yang diuji, bobot saja tidak cukup untuk menyingkirkan pembuat baru. Rumus berbasis hitungan mutlak meneruskan keunggulan audiens awal menjadi ketimpangan paparan.</p>
+    <p><a href="https://github.com/badaruddin-arete/cermin-algoritma">Kode sumber di GitHub</a></p>
+  </div>
+  <dl class="spesifikasi" aria-label="Spesifikasi simulasi Warung Kabar">
+    <div><dt>Platform rekaan</dt><dd>Warung Kabar</dd></div>
+    <div><dt>Pengguna</dt><dd>200, minat pada 6 topik</dd></div>
+    <div><dt>Pembuat</dt><dd>40: besar 5, menengah 15, baru 20</dd></div>
+    <div><dt>Kiriman</dt><dd>1.000</dd></div>
+    <div><dt>Panjang umpan</dt><dd>20 kiriman per pengguna</dd></div>
+    <div><dt>Penonton awal</dt><dd>1 + 0,5 × pengikut pembuat</dd></div>
+    <div><dt>Mutu laten</dt><dd>Beta(2, 2), sama untuk semua kelompok</dd></div>
+    <div><dt>Seed utama</dt><dd>2026</dd></div>
+  </dl>
+</header>
+
+<main>
+<section id="simulator" aria-labelledby="judul-simulator">
+  <h2 id="judul-simulator">Simulator skema umpan</h2>
+  <noscript><p class="catatan">Simulator interaktif memerlukan JavaScript. Hasil skema <code>campuran</code> di bawah dan seluruh tabel tetap lengkap tanpa JavaScript.</p></noscript>
+  <div class="simulator">
+    <div class="kendali" id="kendali" hidden>
+      <div class="tombol-skema" role="group" aria-label="Skema baku">
+$tombol
+      </div>
+      <fieldset>
+        <legend>Bobot skema <code>campuran</code></legend>
+        <label for="w-kesamaan">Kesamaan minat <output id="o-kesamaan">0,40</output></label>
+        <input type="range" id="w-kesamaan" min="0" max="100" step="5" value="40">
+        <label for="w-suka">Suka (skala log) <output id="o-suka">0,30</output></label>
+        <input type="range" id="w-suka" min="0" max="100" step="5" value="30">
+        <label for="w-kebaruan">Kebaruan <output id="o-kebaruan">0,30</output></label>
+        <input type="range" id="w-kebaruan" min="0" max="100" step="5" value="30">
+        <p class="catatan">Menggeser bobot mengaktifkan skema <code>campuran</code>. Bila seluruh bobot nol, urutan mengikuti nomor kiriman.</p>
+      </fieldset>
+    </div>
+
+    <div class="hasil">
+      <p class="aktif" aria-live="polite"><code id="nama-skema">campuran</code> <span id="deskripsi-skema">$deskripsi_awal</span></p>
+      <div class="ukuran">
+        <p><span>Indeks Gini antarpembuat</span><strong id="gini">$gini_awal</strong></p>
+        <p><span>Pembuat tanpa tayangan, dari 40</span><strong id="tak-tampil">$tak_tampil_awal</strong></p>
+      </div>
+      <div class="porsi-batang" id="porsi-batang" aria-hidden="true">$batang_porsi</div>
+      <table class="porsi">
+        <thead><tr><th scope="col">Kelompok</th><th scope="col">Porsi tayangan</th><th scope="col">Porsi kiriman</th></tr></thead>
+        <tbody>
+$baris_porsi
+        </tbody>
+      </table>
+      <p class="judul-strip" id="judul-strip">Tayangan tiap pembuat. Tertinggi: <span id="maks">$maks_awal</span> tayangan; skala mengikuti nilai tertinggi.</p>
+$strip
+      <div class="kelompok-strip"><span>Besar (5)</span><span>Menengah (15)</span><span>Baru (20)</span></div>
+      <p class="catatan">Kotak kosong pada garis dasar menandai pembuat tanpa tayangan. Perhitungan memakai dataset seed 2026; daftar skema <code>acak</code> ditarik oleh pembangkit Python.</p>
+    </div>
+  </div>
+</section>
+
+<section class="baris" aria-labelledby="judul-tabel">
+  <h2 id="judul-tabel">Data hasil</h2>
+  <div class="isi">
+    <h3>Satu dataset</h3>
+$tabel_utama
+    <p>Dengan bobot posisi 1 / log2(posisi + 1), porsi tayangan berbobot pembuat baru menjadi: <code>suka</code> $berbobot_suka, <code>waktu_tonton</code> $berbobot_waktu, <code>campuran</code> $berbobot_campuran, <code>suka_rasio</code> $berbobot_rasio, dan <code>kronologis</code> $berbobot_kronologis. Bobot posisi merupakan pendekatan, bukan data perilaku nyata.</p>
+
+    <h3>Lima puluh seed</h3>
+$tabel_seed
+    <p>Angka mentah tersedia pada <a href="docs/kepekaan.json"><code>docs/kepekaan.json</code></a>. Hasil <code>kronologis</code> sangat bervariasi, sehingga satu seed tidak dapat dibaca sebagai sifat skema tersebut.</p>
+
+    <h3>Sapuan koefisien penonton awal</h3>
+$tabel_sapuan
+    <p>Koefisien 0 berarti seluruh kiriman mulai dengan penonton yang sama (dasar 20). Besarnya keunggulan awal pada platform nyata tidak diketahui dari percobaan ini; 0,5 hanya satu titik dalam sapuan.</p>
+  </div>
+</section>
+
+<section class="baris" aria-labelledby="judul-diagram">
+  <h2 id="judul-diagram">Diagram analitis</h2>
+  <div class="isi">
+$galeri
+  </div>
+</section>
+
+<section class="baris" aria-labelledby="judul-batasan">
+  <h2 id="judul-batasan">Batasan model sintetis</h2>
+  <div class="isi">
+    <ul>
+      <li>Data rekaan hanya memperlihatkan mekanisme dan tidak membuktikan perilaku platform nyata.</li>
+      <li>Jumlah pembuat, peluang diikuti, bobot keaktifan, dan ambang peluang suka merupakan pilihan penyusun, bukan hasil pengukuran.</li>
+      <li>Umpan balik hanya lima putaran dengan satu deret angka acak. Pengguna, kiriman, dan pengikut tetap; pembuat tidak belajar, berhenti, atau menyesuaikan diri.</li>
+      <li>Bobot posisi hanya dipakai sebagai metrik pelengkap, bukan sebagai perilaku pengguna dalam simulasi.</li>
+      <li>Hasil pada satu seed dapat berbeda dari seed lain.</li>
+      <li>Percobaan ini tidak membuktikan tesis Winner; yang diperlihatkan adalah satu mekanisme tempat suatu tatanan dapat terpasang.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="baris">
+  <h2>Lisensi dan sitasi</h2>
+  <div class="isi">
+    <p>Kode sumber: <a href="https://github.com/badaruddin-arete/cermin-algoritma/blob/main/LICENSE">MIT License</a>. Instrumen analisis, dataset <code>docs/kepekaan.json</code>, grafik, dan dokumentasi: <a href="https://github.com/badaruddin-arete/cermin-algoritma/blob/main/LICENSE-CONTENT">CC BY 4.0</a>.</p>
+    <p>Badaruddin, M. (2026). <i>Cermin Algoritma: Simulasi Pembobotan Umpan untuk Menelaah Politik Artefak</i> (versi 1.0.0) [perangkat lunak]. Metadata: <a href="https://github.com/badaruddin-arete/cermin-algoritma/blob/main/CITATION.cff">CITATION.cff</a> dan <a href="https://github.com/badaruddin-arete/cermin-algoritma/blob/main/codemeta.json">codemeta.json</a>.</p>
+  </div>
+</footer>
+
+</div>
+<script type="application/json" id="data-simulasi">$data</script>
+<script id="inti">
+$inti</script>
+<script>
+$antarmuka</script>
+</body>
+</html>

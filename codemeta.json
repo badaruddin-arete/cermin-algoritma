@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Cermin Algoritma: Simulasi Pembobotan Umpan untuk Menelaah Politik Artefak",
+  "description": "Simulasi dengan data sintetis (200 pengguna, 40 pembuat, 1.000 kiriman) yang membandingkan tujuh skema pengurutan umpan dan mengukur paparan tiap kelompok pembuat ketika mutu kiriman setara antarkelompok. Kerangka telaah mengacu pada Langdon Winner (1980).",
+  "version": "1.0.0",
+  "datePublished": "2026-12-11",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "M.",
+      "familyName": "Badaruddin"
+    }
+  ],
+  "codeRepository": "https://github.com/badaruddin-arete/cermin-algoritma",
+  "url": "https://badaruddin-arete.github.io/cermin-algoritma/",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >= 3.11",
+  "softwareRequirements": ["matplotlib>=3.8"],
+  "inLanguage": "id",
+  "keywords": [
+    "algorithmic-fairness",
+    "philosophy-of-technology",
+    "langdon-winner",
+    "recommender-systems",
+    "computational-social-science",
+    "indonesia"
+  ]
+}

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Karya ini dapat disitasi memakai metadata di bawah."
+type: software
+title: "Cermin Algoritma: Simulasi Pembobotan Umpan untuk Menelaah Politik Artefak"
+authors:
+  - family-names: "Badaruddin"
+    given-names: "M."
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/badaruddin-arete/cermin-algoritma"
+url: "https://badaruddin-arete.github.io/cermin-algoritma/"
+license: MIT
+abstract: >-
+  Simulasi dengan data sintetis (200 pengguna, 40 pembuat, 1.000 kiriman) yang
+  membandingkan tujuh skema pengurutan umpan dan mengukur paparan tiap kelompok
+  pembuat ketika mutu kiriman setara antarkelompok. Kerangka telaah mengacu pada
+  Langdon Winner (1980). Pada konfigurasi yang diuji, bobot saja tidak cukup
+  untuk menyingkirkan pembuat baru; rumus berbasis hitungan mutlak meneruskan
+  keunggulan audiens awal. Hasil memperlihatkan mekanisme dan tidak menyimpulkan
+  perilaku platform nyata.
+keywords:
+  - algorithmic-fairness
+  - philosophy-of-technology
+  - langdon-winner
+  - recommender-systems
+  - computational-social-science
+  - indonesia
+preferred-citation:
+  type: software
+  title: "Cermin Algoritma: Simulasi Pembobotan Umpan untuk Menelaah Politik Artefak"
+  authors:
+    - family-names: "Badaruddin"
+      given-names: "M."
+  version: "1.0.0"
+  date-released: "2026-12-11"
+  year: 2026
+  repository-code: "https://github.com/badaruddin-arete/cermin-algoritma"
+  url: "https://badaruddin-arete.github.io/cermin-algoritma/"
+  license: MIT
